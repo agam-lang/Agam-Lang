@@ -20,11 +20,11 @@ GenericParams       = "<" , Identifier , { "," , Identifier } , ">" ;
 ParameterList       = "(" , [ Parameter , { "," , Parameter } ] , ")" ;
 Parameter           = [ "mut" ] , Identifier , [ ":" , Type ] ;
 
-StructDecl          = "struct" , Identifier , [ GenericParams ] , "{" , { StructField } , "}" ;
-StructField         = Identifier , ":" , Type , [ "," ] ;
+StructDecl          = "struct" , Identifier , [ GenericParams ] , ( "{" , { StructField } , "}" | ":" , INDENT , { StructField } , DEDENT ) ;
+StructField         = Identifier , ":" , Type , [ "," | Newline ] ;
 
-EnumDecl            = "enum" , Identifier , "{" , { EnumVariant } , "}" ;
-EnumVariant         = Identifier , [ "(" , Type , { "," , Type } , ")" ] , [ "," ] ;
+EnumDecl            = "enum" , Identifier , [ GenericParams ] , ( "{" , { EnumVariant } , "}" | ":" , INDENT , { EnumVariant } , DEDENT ) ;
+EnumVariant         = Identifier , [ "(" , Type , { "," , Type } , ")" ] , [ "," | Newline ] ;
 
 ConstDecl           = "const" , Identifier , ":" , Type , "=" , Expression , ";" ;
 UseStmt             = "use" , Path , [ "::" , "{" , IdentifierList , "}" ] , ";" ;
@@ -33,7 +33,7 @@ IdentifierList      = Identifier , { "," , Identifier } ;
 
 (* 3. Statements & Blocks *)
 Block               = "{" , { Statement } , "}" (* In @lang.advance *)
-                    | INDENT , { Statement } , DEDENT (* In @lang.base *) ;
+                    | ":" , INDENT , { Statement } , DEDENT (* In @lang.base *) ;
 
 Statement           = LetStmt
                     | StrictBlock
@@ -43,7 +43,7 @@ Statement           = LetStmt
                     | ReturnStmt
                     | ExprStmt ;
 
-LetStmt             = "let" , [ "mut" ] , Identifier , [ ":" , Type ] , [ "=" , Expression ] , [ ";" ] ;
+LetStmt             = ( "let" | "var" ) , [ "mut" ] , Identifier , [ ":" , Type ] , [ "=" , Expression ] , [ ";" ] ;
 StrictBlock         = "strict" , Block ;
 
 IfStmt              = "if" , Expression , Block , [ "else" , ( IfStmt | Block ) ] ;
@@ -81,8 +81,12 @@ Primary             = Literal
                     | Identifier
                     | ArrayLiteral
                     | StructInit
+                    | MatchExpr
                     | ClosureExpr
                     | "(" , Expression , ")" ;
+
+MatchExpr           = "match" , Expression , ( "{" , { MatchArm } , "}" | ":" , INDENT , { MatchArm } , DEDENT ) ;
+MatchArm            = Identifier , [ "if" , Expression ] , "=>" , ( Expression | Block ) , [ "," | Newline ] ;
 
 ArrayLiteral        = "[" , [ Expression , { ( "," | Newline ) , Expression } ] , [ "," | Newline ] , "]" ;
 StructInit          = Identifier , "{" , [ FieldInit , { ( "," | Newline ) , FieldInit } ] , [ "," | Newline ] , "}" ;
