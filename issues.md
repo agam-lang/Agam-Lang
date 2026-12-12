@@ -14,11 +14,12 @@
 
 | Priority Grade | Severity & Nature | Total Found | 🟢 Fixed | 🔴 Still Exists (Open) | 🟡 In Progress | Resolution Rate |
 |:---:|---|:---:|:---:|:---:|:---:|:---:|
-| **S-Grade** | Critical: Crashes, Stack Overflows, Memory Safety, Panics | 3 | 0 | 2 | 1 | 0.0% |
+| **S-Grade** | Critical: Crashes, Stack Overflows, Memory Safety, Panics | 4 | 0 | 3 | 1 | 0.0% |
 | **A-Grade** | Major: Dual-Backend Parity Divergence, Missing Lowering Gaps | 6 | 0 | 6 | 0 | 0.0% |
-| **B-Grade** | Minor: Diagnostics, Parser Recovery, Layout Lexer, Doc Drift | 6 | 0 | 4 | 2 | 0.0% |
+| **B-Grade** | Minor: Diagnostics, Parser Recovery, Layout Lexer, Doc Drift | 7 | 0 | 5 | 2 | 0.0% |
 | **C-Grade** | Trivial: Ergonomics, Non-blocking Cosmetic Warnings | 1 | 0 | 1 | 0 | 0.0% |
-| **TOTAL** | **All Compiler Problems Tracked** | **16** | **0** | **13** | **3** | **0.0%** |
+| **TOTAL** | **All Compiler Problems Tracked** | **18** | **0** | **15** | **3** | **0.0%** |
+
 
 ---
 
@@ -39,19 +40,22 @@
 |:---|---|---|:---:|:---|
 | [`S-Grade: #1`](#s-grade-1-msvc-dev-debug-stack-frame-overflow-in-monolithic-fn-main) | `agam_driver` | MSVC `dev` debug stack frame overflow in 16.7K-line monolithic `main.rs` | 🟡 **In Progress** | [Stage 0](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/active/details/STAGE-00-driver-modularization-and-hardening.md) |
 | [`S-Grade: #2`](#s-grade-2-string-concatenation-pointer-arithmetic-crash-in-jit) | `agam_jit` | String concatenation uses raw pointer integer addition (`iadd`), crashing process | 🔴 **Still Exists** | [Stage 0 / 1](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/active/details/STAGE-00-driver-modularization-and-hardening.md) |
+| [`S-Grade: #3`](#s-grade-3-silent-wrong-mode-lexing-with-leading-file-comments) | `agam_lexer` | `detect_mode` skips whitespace only; leading comments cause silent fallback to base mode | 🔴 **Still Exists** | [Spec 003](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/syntax/003-manifest-syntax-profile.md) |
+| [`S-Grade: #4`](#s-grade-4-2096-production-crash--panic-points-867-unwraps-in-codegen-56-hard-panics) | `agam_codegen` / `agam_parser` / `agam_hir` | 2,096 production panic/unsafe crash points: 867 `.unwrap()`s in codegen, 56 hard panics | 🔴 **Still Exists** | [Reformation Charter](file:///c:/Users/ksvik/Projects/Agam-Lang/docs/CHARTER-legends-grounding-and-ideological-refactor-2026-09-25.md) |
+
 | [`A-Grade: #1`](#a-grade-1-range-method-dispatch-reduce-not-desugared-in-hir) | `agam_hir` / `agam_sema` | Range method chains (`(0..10).reduce(...)`) fail in JIT and emit undeclared locals in LLVM | 🔴 **Still Exists** | [Stage 0](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/active/details/STAGE-00-driver-modularization-and-hardening.md) |
 | [`A-Grade: #2`](#a-grade-2-missing-cranelift-jit-indexed-aggregate-store-slice) | `agam_jit` | Indexed aggregate stores (`arr[i] = val`) supported in LLVM but missing in Cranelift JIT | 🔴 **Still Exists** | [Stage 0 / 1](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/active/details/STAGE-00-driver-modularization-and-hardening.md) |
 | [`A-Grade: #3`](#a-grade-3-tuple-destructuring-variable-binding-unlowered-in-sema) | `agam_sema` | Tuple destructuring bindings (`let (a, b) = pair;`) unhandled during semantic resolution | 🔴 **Still Exists** | [Stage 0 / 2](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/active/details/STAGE-00-driver-modularization-and-hardening.md) |
 | [`B-Grade: #1`](#b-grade-1-spurious-indentation-inside-braces-in-base-profile) | `agam_lexer` | Layout mode inserts spurious `Indent`/`Dedent` inside curly braces `{ ... }` in base profile | 🔴 **Still Exists** | [Spec 001](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/syntax/001-base-mode-type-declarations.md) |
 | [`B-Grade: #2`](#b-grade-2-parser-lacks-pratt-panic-mode-error-synchronization) | `agam_parser` | Parser terminates on first syntax error without recovery tokens or `Expr::Error` nodes | 🟡 **In Progress** | [Stage 0](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/active/details/STAGE-00-driver-modularization-and-hardening.md) |
 | [`B-Grade: #3`](#b-grade-3-documentation-code-snippet-syntax-drift-across-docs) | `docs/` | ~15 docs have outdated syntax (`Int` vs `i32`, `.to_string()`), failing `doctest_check.py` | 🟡 **In Progress** | [Stage 0](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/active/details/STAGE-00-driver-modularization-and-hardening.md) |
-| [`S-Grade: #3`](#s-grade-3-silent-wrong-mode-lexing-with-leading-file-comments) | `agam_lexer` | `detect_mode` skips whitespace only; leading comments cause silent fallback to base mode | 🔴 **Still Exists** | [Spec 003](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/syntax/003-manifest-syntax-profile.md) |
 | [`A-Grade: #4`](#a-grade-4-no-call-arity-and-argument-type-checking-in-sema) | `agam_sema` | Function call expressions (`ExprKind::Call`) do not check argument count or parameter types | 🔴 **Still Exists** | [Spec 002](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/syntax/002-call-arity-checking.md) |
 | [`A-Grade: #5`](#a-grade-5-silent-no-op-syscall-in-cranelift-jit) | `agam_jit` | `Op::Syscall` emits `default_value(0)` in JIT while emitting real inline assembly in LLVM AOT | 🔴 **Still Exists** | [Parity Invariant](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/rules/wasm-parity-invariant.md) |
 | [`A-Grade: #6`](#a-grade-6-refinement-type-predicates-silently-discarded-in-hir) | `agam_hir` | `{v: i32 | v > 0}` drops predicate with `..` at `lower.rs:1174`, compiling without constraint | 🔴 **Still Exists** | [Spec 008](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/syntax/008-refinement-types-reject.md) |
 | [`B-Grade: #4`](#b-grade-4-inconsistent-struct-literal-disambiguation-heuristics) | `agam_parser` | Two conflicting heuristics (`looks_like_struct_literal` vs raw `peek_at(1)`) for struct literals | 🔴 **Still Exists** | [Spec 004](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/syntax/004-struct-literal-restrictions.md) |
 | [`B-Grade: #5`](#b-grade-5-syntax-dialects-unenforced-in-parser) | `agam_parser` | Parser lacks dialect awareness; colon-indent and braces can be mixed freely in any file | 🔴 **Still Exists** | [Spec 006](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/syntax/006-dialect-enforcement.md) |
 | [`B-Grade: #6`](#b-grade-6-var-and-base-dynamic-are-misleading-no-ops) | `agam_ast` / `agam_lexer` | `var` collapses to untyped `Any`; `@lang.base.dynamic` has identical behavior to static base | 🔴 **Still Exists** | [Spec 007](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/syntax/007-remove-var-and-dynamic-profile.md) |
+| [`B-Grade: #7`](#b-grade-7-f-string-conversions-and-concat-temporaries-leak-malloc-buffers) | `agam_codegen` / `agam_jit` | Every number/bool-in-f-string conversion (`*_to_str`) and `str_concat` temporary leaks its `malloc` buffer | 🔴 **Still Exists** | [String Ownership](file:///home/hell-gamer/Projects/Agam-Lang/docs/STRING_OWNERSHIP.md) |
 | [`C-Grade: #1`](#c-grade-1-cli-surface-bloat-before-registry-launch) | `agam_driver` | 31+ top-level CLI subcommands with overlapping execution, supply chain, and agent verbs | 🔴 **Still Exists** | [Spec 009](file:///c:/Users/ksvik/Projects/Agam-Lang/.agent/specs/syntax/009-cli-verb-consolidation.md) |
 
 ---
@@ -215,4 +219,25 @@
 - **Symptoms**: 31+ top-level subcommands clutter `--help` and overlap in scope (`run`/`exec`/`dev`/`daemon`).
 - **Root Cause**: Accumulation of experimental and tooling commands without namespace discipline.
 - **Fix Strategy**: Consolidate to 13 core verbs and move utility/agent verbs behind `agamc tool <subcommand>` and `agamc registry <subcommand>`.
+
+---
+
+### S-Grade: #4: 2,096 Production Crash & Panic Points (867 Unwraps in Codegen, 56 Hard Panics)
+- **Index**: `S-Grade: #4`
+- **Component**: `crates/backends/agam_codegen`, `crates/core/agam_parser`, `crates/middle/agam_hir`, `crates/runtime/agam_runtime`
+- **Fixed?**: 🔴 **Still Exists** (Tracked in [Reformation Charter](file:///c:/Users/ksvik/Projects/Agam-Lang/docs/CHARTER-legends-grounding-and-ideological-refactor-2026-09-25.md))
+- **Symptoms**: Compiler panics with `Option::unwrap() on None` or hard `panic!()` when lowering non-trivial user code; runtime has 157 unverified `unsafe` blocks.
+- **Root Cause**: AI agents shortcutting error handling by slapping `.unwrap()`, `.expect()`, and `panic!()` to turn local unit tests green, violating the Zero-Panic Invariant across 25 crates (867 unwraps in `agam_codegen` alone, 22 panics in `agam_parser`, 34 panics in `agam_hir`).
+- **Fix Strategy**: Systematic purge of `.unwrap()` in production paths; refactor compiler passes to return `Result<T, Diagnostic>`; replace parser/HIR panics with error-recovery tokens and `Expr::Error` nodes.
+
+---
+
+### B-Grade: #7: F-String Conversions and Concat Temporaries Leak `malloc` Buffers
+- **Index**: `B-Grade: #7`
+- **Component**: `crates/backends/agam_codegen`, `crates/backends/agam_jit`
+- **Fixed?**: 🔴 **Still Exists** (Governed by [docs/STRING_OWNERSHIP.md](file:///home/hell-gamer/Projects/Agam-Lang/docs/STRING_OWNERSHIP.md))
+- **Symptoms**: Every `Int`/`Float`/`Bool -> Str` conversion (`agam_*_to_str` / `rt_*_to_str`) and `agam_str_concat` / `rt_str_concat` call allocates a `libc::malloc` buffer that is never freed.
+- **Root Cause**: Strings do not yet carry an ownership tag or ARC header distinguishing static `Op::ConstString` literals from heap-allocated `malloc` strings, so automatic `free` on temporaries cannot be emitted safely yet.
+- **Fix Strategy**: Add tagged/ARC string headers per `docs/STRING_OWNERSHIP.md`, then emit `StackDrop` / `free` only for heap-allocated string temporaries.
+
 
