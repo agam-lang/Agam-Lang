@@ -26,6 +26,9 @@ Every heap-allocated runtime string across **all three backends** (Cranelift JIT
 
 ---
 
-## 3. String Length Semantics (`.len()`)
+## 3. String Length & Float Formatting Semantics
 
-- `s.len()` returns the **UTF-8 byte length** of `s` (matching `strlen` in C/LLVM and `CStr::to_bytes().len()` in JIT), not the Unicode scalar/character count. For example, `"".len() == 0` and `"héllo 🚀".len() == 11`.
+- **String length (`.len()`):** `s.len()` returns the **UTF-8 byte length** of `s` (matching `strlen` in C/LLVM and `CStr::to_bytes().len()` in JIT), not the Unicode scalar/character count. For example, `"".len() == 0` and `"héllo 🚀".len() == 11`.
+- **Float formatting (`f"{x}"`):**
+  - Special values: `NaN -> "NaN"`, `+inf -> "inf"`, `-inf -> "-inf"`, `-0.0 -> "-0"`, `+0.0 -> "0"`.
+  - Finite non-zero values: tries `%.15g`, `%.16g`, `%.17g` in order and selects the first whose `strtod()` parses back to the exact input `f64` (C-style exponent notation, e.g. `1e+21`, `1e-07`; smallest subnormal `5e-324` formats as `4.94065645841247e-324`). This rule is identical across Cranelift JIT, LLVM AOT, and C.
