@@ -14,7 +14,7 @@
 | **Present** | `exhaustive.rs` (`crates/middle/agam_sema/src/exhaustive.rs`) | **Present** | Maranget pattern-coverage checker for `match` expressions. |
 | **Planned** | MIR Path-Fact / Range Context (`agam_mir`) | **Planned** | Dependency-free path-sensitive interval/range narrowing on `agam_mir` CFG branches, fail-closed and differentially tested against `eval.rs`. Feeds `dce`, `constant_fold`, bounds-check removal, and `escape`. |
 | **Planned** | SMT-backed `@verify` (`requires` / `ensures`) | **Planned** | Opt-in contract verification lowered from `agam_mir` path facts once `agam_smt` matures. |
-| **Research** | Lean 4 MIR Export & Rewrite Proofs | **Research** | Aeneas-style opt-in extraction of pure `agam_mir` functions to Lean 4, and Lean-proven `egg_engine.rs` rewrite rules. Not scheduled; no Lean toolchain dependency in CI or normal builds. |
+| **Research** | Lean 4 MIR Export & Rewrite Proofs | **Research** | Aeneas-style opt-in extraction of pure `agam_mir` functions to Lean 4, and Lean-proven `egg_engine.rs` rewrite rules. Not scheduled; no Lean toolchain dependency in CI or normal builds. See [LEAN_INTEGRATION_RESEARCH.md](LEAN_INTEGRATION_RESEARCH.md). |
 
 ---
 
