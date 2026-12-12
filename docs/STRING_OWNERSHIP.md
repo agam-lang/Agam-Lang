@@ -23,3 +23,9 @@ Every heap-allocated runtime string across **all three backends** (Cranelift JIT
 - `escape.rs` emits `Op::StackDrop { value }` for promoted non-trivial `Str` locals (`Alloca` + `StackDrop`), and the backends emit `free` (or `rt_free` in JIT).
 - Because all runtime string producers (`*_to_str`, `str_concat`) now use `libc::malloc` (instead of Rust's `CString::into_raw` or static literals), freeing a runtime-produced string with `libc::free` never crosses allocator boundaries.
 - **Deferred invariant:** `Op::ConstString` literals still reside in static memory; before enabling automatic `StackDrop` on arbitrary `Str` locals in general user code, strings must carry an ownership tag or ARC header so `StackDrop` never calls `free` on a static literal.
+
+---
+
+## 3. String Length Semantics (`.len()`)
+
+- `s.len()` returns the **UTF-8 byte length** of `s` (matching `strlen` in C/LLVM and `CStr::to_bytes().len()` in JIT), not the Unicode scalar/character count. For example, `"".len() == 0` and `"héllo 🚀".len() == 11`.
