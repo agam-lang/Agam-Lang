@@ -114,6 +114,8 @@ To ensure high engineering reliability, the following items are **explicitly def
 
 ## 6. Verification Requirement
 
+For the tiered verification roadmap (Present / Planned / Research), see [FUTURE_VERIFICATION.md](FUTURE_VERIFICATION.md).
+
 Every capability claimed as 🟢 or 🟡 must be verifiable by checking the repository directly. For example:
 - `Op::Phi` and indexed memory: `crates/backends/agam_codegen/src/llvm_emitter.rs`
 - C-ABI runtime exports: `crates/runtime/agam_runtime/src/export.rs`
